@@ -1,0 +1,13 @@
+# Cloudflare Pages — site estático puro
+# Build command: (vazio)
+# Build output directory: /
+
+# Mantém o endereço antigo funcionando
+/dourados-odontologia.html  /index.html  301
+/dourados-odontologia      /index.html  301
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate

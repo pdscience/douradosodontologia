@@ -1348,11 +1348,11 @@ body.is-ready .hero-arch img{transform:scale(1)}
 }
 .pro-card{
   position:relative;
-  grid-column:span 2;
+  grid-column:span 3;
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
-  min-height:200px;
+  justify-content:flex-end;
+  min-height:420px;
   padding:25px;
   overflow:hidden;
   border-radius:14px;
@@ -1360,7 +1360,6 @@ body.is-ready .hero-arch img{transform:scale(1)}
   color:var(--paper);
   transition:transform .55s var(--ease),background .5s;
 }
-.pro-card:nth-child(4),.pro-card:nth-child(5){grid-column:span 3;min-height:330px}
 .pro-card::before{
   content:"";
   position:absolute;inset:0;
@@ -1382,13 +1381,14 @@ body.is-ready .hero-arch img{transform:scale(1)}
   position:absolute;inset:0;
   width:100%;height:100%;
   object-fit:cover;
+  object-position:center 30%;
   opacity:1;
   filter:none;
   border-radius:8px;
   z-index:0;
   pointer-events:none;
 }
-.pro-card > *{position:relative;z-index:1}
+.pro-card > *:not(.pro-photo){position:relative;z-index:1}
 .pro-initials{
   font-family:var(--serif);
   font-size:clamp(96px, 10vw, 138px);
@@ -1421,14 +1421,15 @@ body.is-ready .hero-arch img{transform:scale(1)}
   color:#ffffff;
 }
 .pro-top span:first-child{color:#ffffff;opacity:.95}
-.pro-bottom{position:relative;z-index:1;padding-top:104px;display:flex;flex-direction:column;align-items:flex-start}
+.pro-bottom{position:relative;z-index:1;padding-top:40px;display:flex;flex-direction:column;align-items:flex-start}
 .pro-spec{
   display:block;
   font-size:12px;
+  font-weight:700;
   letter-spacing:.19em;
   line-height:1.5;
   text-transform:uppercase;
-  color:var(--gold-2);
+  color:#ffffff;
   margin-bottom:10px;
 }
 .pro-card h3{
@@ -1572,6 +1573,7 @@ body.is-ready .hero-arch img{transform:scale(1)}
    DEPOIMENTOS
    ============================================================ */
 .testimonials{background:var(--paper-2);overflow:hidden}
+.testimonials .head-note{color:var(--muted)}
 .testimonial{
   position:relative;
   display:grid;
@@ -1631,6 +1633,17 @@ body.is-ready .hero-arch img{transform:scale(1)}
 .testimonial-side .eyebrow{margin-bottom:16px}
 .testimonial-side p{font-size:12.5px;line-height:1.8;color:var(--muted);max-width:28ch}
 .testimonial-side .link{align-self:flex-start;font-size:12px}
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.review-card{display:flex;flex-direction:column;gap:14px;min-height:280px;padding:clamp(22px,2.4vw,32px);border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+.review-quote{margin:0;font-family:var(--serif);font-size:clamp(1.2rem,1.6vw,1.55rem);font-style:italic;font-weight:300;line-height:1.3;color:var(--ink)}
+.review-reply{margin:0;padding:12px 14px;border-left:2px solid var(--gold);border-radius:0 8px 8px 0;background:var(--sand-2);font-size:12.5px;line-height:1.7;color:var(--muted)}
+.review-reply strong{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.review-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.review-name{font-size:13px;font-weight:500;color:var(--ink)}
+.review-date{font-size:11px;color:var(--muted)}
+.reviews-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.reviews-footer p{font-size:12.5px;color:var(--muted)}
+.reviews-footer .link{font-size:12px}
 
 /* ============================================================
    RESULTADOS
@@ -2195,7 +2208,7 @@ body.is-ready .hero-arch img{transform:scale(1)}
 /* perfil */
 .modal-panel--profile{
   display:grid;
-  grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);
+  grid-template-columns:1fr;
   max-width:820px;
   overflow-y:auto;
   overflow-x:hidden;
@@ -2207,7 +2220,7 @@ body.is-ready .hero-arch img{transform:scale(1)}
   align-items:center;
   justify-content:flex-end;
   gap:18px;
-  min-height:420px;
+  min-height:320px;
   padding:40px 24px;
   overflow:hidden;
   background:var(--ink);
@@ -2250,8 +2263,8 @@ body.is-ready .hero-arch img{transform:scale(1)}
 .profile-photo{
   position:absolute;inset:0;
   width:100%;height:100%;
-  object-fit:cover;
-  object-position:center top;
+  object-fit:contain;
+  object-position:center center;
   opacity:1;
   filter:none;
   z-index:0;
@@ -2433,15 +2446,15 @@ body.modal-open .mobile-bar,body.menu-open .mobile-bar{transform:translateY(145%
   .spec-body h3{font-size:2rem}
   .spec-footer{margin-top:34px}
   .pro-grid{grid-template-columns:repeat(2,1fr);gap:13px}
-  .pro-card,.pro-card:nth-child(4),.pro-card:nth-child(5){grid-column:span 1;min-height:350px}
-  .pro-card:last-child{grid-column:span 2;min-height:310px}
+  .pro-card,.pro-card:nth-child(4),.pro-card:nth-child(5){grid-column:span 1;min-height:360px}
   .pro-card:last-child .pro-initials{font-size:120px}
-  .pro-bottom{padding-top:115px}
+  .pro-bottom{padding-top:46px}
   .clinic-actions{margin-top:20px}
   .testimonial{grid-template-columns:1fr}
   .testimonial-side{border-left:0;border-top:1px solid var(--line)}
   .testimonial-side{flex-direction:row;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
   .testimonial-side p{max-width:42ch}
+  .review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .philo-body{grid-template-columns:1fr 1fr;gap:30px}
   .footer-grid{grid-template-columns:1fr 1fr;gap:34px}
   .footer-brand{grid-column:span 2}
@@ -2500,7 +2513,7 @@ body.modal-open .mobile-bar,body.menu-open .mobile-bar{transform:translateY(145%
   .tech-card > div > span{font-size:12px}
   .pro-grid{grid-template-columns:1fr;gap:11px}
   .pro-card,.pro-card:nth-child(4),.pro-card:nth-child(5),.pro-card:last-child{grid-column:span 1;min-height:300px}
-  .pro-bottom{padding-top:96px}
+  .pro-bottom{padding-top:38px}
   .pro-card h3{font-size:1.85rem;max-width:12ch}
   .pro-initials{font-size:100px}
   .gallery-item{width:250px}
@@ -2512,6 +2525,8 @@ body.modal-open .mobile-bar,body.menu-open .mobile-bar{transform:translateY(145%
   .testimonial blockquote{font-size:1.8rem;max-width:19ch;margin-top:22px}
   .testimonial-side{flex-direction:column;align-items:flex-start;gap:22px;padding:24px}
   .testimonial-side p{max-width:none}
+  .review-grid{grid-template-columns:1fr}
+  .review-card{min-height:0}
   .cases{grid-template-columns:1fr;gap:14px}
   .case-meta{grid-template-columns:1fr;gap:8px}
   .case-meta p{text-align:left;max-width:40ch}
@@ -3110,7 +3125,7 @@ body.modal-open .mobile-bar,body.menu-open .mobile-bar{transform:translateY(145%
 
       <div class="pro-grid">
         <article class="pro-card" data-reveal>
-          <img class="pro-photo" src="assets/maria_rosiane.jpg" alt="Dra. Maria Rosiane Alves" width="675" height="900" loading="lazy" decoding="async">
+          <img class="pro-photo" src="assets/maria_rosiane.jpg" alt="Dra. Maria Rosiane Alves, cirurgiã-dentista com atuação em Implantodontia e Ortodontia" width="1600" height="1067" loading="lazy" decoding="async">
           <div class="pro-bottom">
             <span class="pro-spec">Implantodontia e Ortodontia</span>
             <div class="pro-name-row">
@@ -3125,7 +3140,7 @@ body.modal-open .mobile-bar,body.menu-open .mobile-bar{transform:translateY(145%
         </article>
 
         <article class="pro-card" data-reveal data-delay=".05">
-          <img class="pro-photo" src="assets/hisadora_duarte.jpeg" alt="Dra. Hisadora Duarte" width="854" height="1280" loading="lazy" decoding="async">
+          <img class="pro-photo" src="assets/hisadora_duarte.jpeg" alt="Dra. Hisadora Duarte, cirurgiã-dentista com atuação em Ortodontia" width="1600" height="1067" loading="lazy" decoding="async">
           <div class="pro-bottom">
             <span class="pro-spec">Ortodontia</span>
             <div class="pro-name-row">
@@ -3140,7 +3155,7 @@ body.modal-open .mobile-bar,body.menu-open .mobile-bar{transform:translateY(145%
         </article>
 
         <article class="pro-card" data-reveal data-delay=".1">
-          <img class="pro-photo" src="assets/simone_todescato.jpeg" alt="Dra. Simone Todescato" width="590" height="1070" loading="lazy" decoding="async">
+          <img class="pro-photo" src="assets/simone_todescato.jpeg" alt="Dra. Simone Todescato, cirurgiã-dentista com atuação em Odontologia Geral" width="1600" height="1067" loading="lazy" decoding="async">
           <div class="pro-bottom">
             <span class="pro-spec">Odontologia Geral</span>
             <div class="pro-name-row">
@@ -3148,6 +3163,21 @@ body.modal-open .mobile-bar,body.menu-open .mobile-bar{transform:translateY(145%
             <div class="pro-top"><span>03</span><span>CRO 8588 — MS</span></div>
             </div>
             <button class="pro-link" type="button" data-profile="simone">
+              Conhecer perfil
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="pro-card" data-reveal data-delay=".15">
+          <img class="pro-photo" src="assets/Patricia_franco.jpeg" alt="Dra. Patricia Franco, cirurgiã-dentista com atuação em Endodontia" width="1600" height="1067" loading="lazy" decoding="async">
+          <div class="pro-bottom">
+            <span class="pro-spec">Endodontia</span>
+            <div class="pro-name-row">
+            <h3>Dra. Patricia Franco</h3>
+            <div class="pro-top"><span>04</span><span>CRO 6770 — MS</span></div>
+            </div>
+            <button class="pro-link" type="button" data-profile="patricia">
               Conhecer perfil
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </button>
@@ -3263,25 +3293,56 @@ body.modal-open .mobile-bar,body.menu-open .mobile-bar{transform:translateY(145%
           <p class="eyebrow" data-reveal>Experiência dos pacientes</p>
           <h2 class="h2" id="depoTitle" data-reveal>O que nossos pacientes dizem sobre <em>essa experiência.</em></h2>
         </div>
-        <p class="head-note" data-reveal>Publicamos somente depoimentos reais e devidamente autorizados. Novos relatos serão adicionados em breve.</p>
+        <p class="head-note" data-reveal>Publicamos somente avaliações reais deixadas no Google por quem confiou seu sorriso à Dourados Odontologia.</p>
       </div>
 
-      <div class="testimonial" data-reveal>
-        <div class="testimonial-main">
-          <div class="stars" aria-label="Cinco estrelas">★★★★★</div>
-          <blockquote>Em breve, os depoimentos reais dos nossos pacientes estarão aqui.</blockquote>
-          <p class="signature">— Equipe Dourados Odontologia</p>
-        </div>
-        <aside class="testimonial-side">
-          <div>
-            <p class="eyebrow">Em breve</p>
-            <p>Estamos preparando este espaço com histórias reais de quem confiou seu sorriso à Dourados.</p>
-          </div>
-          <a class="link" href="https://wa.me/556730212189?text=Ol%C3%A1!%20Gostaria%20de%20compartilhar%20minha%20experi%C3%AAncia%20na%20Dourados%20Odontologia." target="_blank" rel="noopener">
-            Compartilhar minha experiência
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-        </aside>
+      <div class="review-grid">
+        <article class="review-card" data-reveal>
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote class="review-quote">Muito bem atendido pela recepção e e equipe medica dentista maravilhoso</blockquote>
+          <p class="review-reply"><strong>Resposta da clínica</strong> Muito obrigado 😊 ficamos felizes em poder estar oferecendo um excelente atendimento.</p>
+          <div class="review-meta"><span class="review-name">Marcos Alves</span><span class="review-date">Editado 3 horas atrás</span></div>
+        </article>
+
+        <article class="review-card" data-reveal data-delay=".05">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote class="review-quote">Atendimento de excelência sempre👏🏼👏🏼👏🏼</blockquote>
+          <div class="review-meta"><span class="review-name">Solange Pereira</span><span class="review-date">5 horas atrás</span></div>
+        </article>
+
+        <article class="review-card" data-reveal data-delay=".1">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote class="review-quote">Muito boa, atendimento excelente!!!</blockquote>
+          <div class="review-meta"><span class="review-name">Ivan Santos</span><span class="review-date">um dia atrás</span></div>
+        </article>
+
+        <article class="review-card" data-reveal data-delay=".15">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote class="review-quote">Ótimo</blockquote>
+          <p class="review-reply"><strong>Resposta da clínica</strong> Obrigada pela avaliação. 😊</p>
+          <div class="review-meta"><span class="review-name">NEIA CARDOSO</span><span class="review-date">Editado 2 dias atrás</span></div>
+        </article>
+
+        <article class="review-card" data-reveal data-delay=".2">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <p class="review-reply"><strong>Resposta da clínica</strong> Obrigada pela confiança em nossa equipe para cuidar do seu sorriso 😊</p>
+          <div class="review-meta"><span class="review-name">Maria Eduarda Rodrigues</span><span class="review-date">3 dias atrás</span></div>
+        </article>
+
+        <article class="review-card" data-reveal data-delay=".25">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote class="review-quote">foi ótimo o atendimento</blockquote>
+          <p class="review-reply"><strong>Resposta da clínica</strong> Obrigada pela confiança em nossa equipe para cuidar da sua saúde bucal 😊</p>
+          <div class="review-meta"><span class="review-name">Anelize Gomes Ratier</span><span class="review-date">3 dias atrás</span></div>
+        </article>
+      </div>
+
+      <div class="reviews-footer" data-reveal>
+        <p>Avaliações publicadas originalmente no Google Maps. Veja todas no nosso perfil.</p>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&query=Rua+Jo%C3%A3o+Rosa+G%C3%B3es%2C+1049%2C+Centro%2C+Dourados%2C+MS%2C+79825-070" target="_blank" rel="noopener">
+          Ver avaliações no Google
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
       </div>
     </div>
   </section>
@@ -3539,6 +3600,7 @@ body.modal-open .mobile-bar,body.menu-open .mobile-bar{transform:translateY(145%
               <option>Dra. Maria Rosiane Alves</option>
               <option>Dra. Hisadora Duarte</option>
               <option>Dra. Simone Todescato</option>
+              <option>Dra. Patricia Franco</option>
             </select>
           </div>
         </div>
@@ -4024,8 +4086,8 @@ document.addEventListener('DOMContentLoaded', function () {
       specialty: 'Implantodontia e Ortodontia',
       bookSpecialty: 'Implantodontia',
       photo: 'assets/maria_rosiane.jpg',
-      photoW: 675,
-      photoH: 900,
+      photoW: 1600,
+      photoH: 1067,
       bio: 'Cirurgiã-dentista formada em 2018, atua com Implantodontia e Ortodontia com foco em resultados naturais, funcionais e individualizados.',
       sections: [
         {
@@ -4055,8 +4117,8 @@ document.addEventListener('DOMContentLoaded', function () {
       specialty: 'Ortodontia',
       bookSpecialty: 'Ortodontia',
       photo: 'assets/hisadora_duarte.jpeg',
-      photoW: 854,
-      photoH: 1280,
+      photoW: 1600,
+      photoH: 1067,
       bio: 'Atuação no atendimento infantil e adulto com odontologia baseada na escuta, no cuidado individualizado e em processos de especialização em Ortodontia.',
       sections: [
         {
@@ -4082,8 +4144,8 @@ document.addEventListener('DOMContentLoaded', function () {
       specialty: 'Odontologia Geral',
       bookSpecialty: 'Odontologia Geral',
       photo: 'assets/simone_todescato.jpeg',
-      photoW: 590,
-      photoH: 1070,
+      photoW: 1600,
+      photoH: 1067,
       bio: 'Cuidado integral e acompanhamento próximo, com atenção à saúde bucal em cada fase da vida.',
       sections: [
         {
@@ -4120,6 +4182,37 @@ document.addEventListener('DOMContentLoaded', function () {
       ],
       essence: 'Precisão. Cuidado. Naturalidade.',
       tagline: 'Mais do que transformar sorrisos, transformar a experiência de cuidar de si.'
+    },
+    patricia: {
+      name: 'Dra. Patricia Franco',
+      initials: 'PF',
+      cro: 'CRO 6770 — MS',
+      specialty: 'Endodontia',
+      bookSpecialty: 'Endodontia',
+      photo: 'assets/Patricia_franco.jpeg',
+      photoW: 1600,
+      photoH: 1067,
+      bio: 'Cirurgiã-Dentista formada pela UNIGRAN em 2018, com atuação direcionada à Endodontia e foco na preservação da saúde bucal, na precisão e no cuidado individualizado.',
+      sections: [
+        {
+          title: 'Formação & Expertise',
+          text: 'Cirurgiã-Dentista formada pela UNIGRAN em 2018, com atuação direcionada à Endodontia, área da odontologia dedicada ao cuidado e tratamento das estruturas internas do dente. Sua atuação é pautada pelo conhecimento técnico, atenção aos detalhes e busca constante por aprimoramento profissional.'
+        },
+        {
+          title: 'Endodontia & Saúde Bucal',
+          text: 'A Endodontia exige precisão, planejamento e cuidado em cada etapa do tratamento. Dra. Patricia atua com foco na preservação da saúde bucal e na recuperação da função, buscando proporcionar tratamentos seguros e individualizados, sempre considerando as necessidades de cada paciente.'
+        },
+        {
+          title: 'Cuidado & Precisão',
+          text: 'Cada tratamento começa com uma avaliação cuidadosa e um planejamento adequado. O compromisso com a qualidade técnica e a atenção às particularidades de cada caso fazem parte de uma prática clínica que busca unir segurança, precisão e conforto.'
+        },
+        {
+          title: 'Atendimento Humanizado',
+          text: 'Mais do que tratar um dente, é importante compreender a pessoa que está diante do profissional. Por isso, Dra. Patricia valoriza uma abordagem acolhedora e individualizada, buscando tornar a experiência odontológica mais tranquila e segura. Cada paciente é único, e cada tratamento merece ser conduzido com respeito, atenção e responsabilidade.'
+        }
+      ],
+      essence: 'Precisão. Cuidado. Confiança. Excelência.',
+      tagline: 'Acredito em uma odontologia baseada no conhecimento, na responsabilidade e no cuidado individualizado.'
     }
   };
 
@@ -4298,7 +4391,8 @@ document.addEventListener('DOMContentLoaded', function () {
   "employee": [
     {"@type":"Person","name":"Dra. Maria Rosiane Alves","jobTitle":"Cirurgiã-Dentista","worksFor":{"@id":"#clinica"}},
     {"@type":"Person","name":"Dra. Hisadora Duarte","jobTitle":"Cirurgiã-Dentista","worksFor":{"@id":"#clinica"}},
-    {"@type":"Person","name":"Dra. Simone Todescato","jobTitle":"Cirurgiã-Dentista","worksFor":{"@id":"#clinica"}}
+    {"@type":"Person","name":"Dra. Simone Todescato","jobTitle":"Cirurgiã-Dentista","worksFor":{"@id":"#clinica"}},
+    {"@type":"Person","name":"Dra. Patricia Franco","jobTitle":"Cirurgiã-Dentista","worksFor":{"@id":"#clinica"}}
   ]
 }
 </script>

@@ -1,0 +1,22 @@
+---
+const { professional, index = 0 } = Astro.props;
+const number = String(index + 1).padStart(2, '0');
+const delays = ['', '.05', '.1', '.15'];
+const delay = delays[index] || undefined;
+const alt = `${professional.name}, cirurgiã-dentista com atuação em ${professional.specialty}`;
+---
+
+<article class="pro-card" data-reveal data-delay={delay}>
+  <img class="pro-photo" src={professional.photo} alt={alt} width={professional.photoW} height={professional.photoH} loading="lazy" decoding="async">
+  <div class="pro-bottom">
+    <span class="pro-spec">{professional.specialty}</span>
+    <div class="pro-name-row">
+    <h3>{professional.name}</h3>
+    <div class="pro-top"><span>{number}</span><span>{professional.cro}</span></div>
+    </div>
+    <button class="pro-link" type="button" data-profile={professional.id}>
+      Conhecer perfil
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</article>

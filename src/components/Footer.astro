@@ -1,0 +1,53 @@
+---
+import { site } from '../data/site.js';
+---
+
+<footer class="site-footer">
+
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#inicio" aria-label="Dourados Odontologia — início">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/logo_odonto-256.jpg" alt="Logo Dourados Odontologia" width="256" height="256" decoding="async">
+        </span>
+        <span class="brand-word">
+          <span class="brand-name">Dourados</span>
+          <span class="brand-sub">Odontologia</span>
+        </span>
+      </a>
+      <p>Odontologia de excelência, personalizada para você. Excelência em cada detalhe. Cuidado em cada sorriso.</p>
+    </div>
+
+    <div class="contact-item" data-reveal>
+      <p class="eyebrow">Endereço</p>
+      <p>{site.address.lines[0]}<br>{site.address.lines[1]}<br>{site.address.lines[2]}</p>
+      <a class="link" href={site.address.mapsUrl} target="_blank" rel="noopener">
+        Ver no mapa
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+
+    <div class="contact-item" data-reveal data-delay=".06">
+      <p class="eyebrow">Atendimento</p>
+      <p>Segunda a sexta<br>{site.hours.opens} às {site.hours.closes}</p>
+      <span class="contact-note">Horários sujeitos a agendamento.</span>
+    </div>
+
+    <div class="contact-item" data-reveal data-delay=".12">
+      <p class="eyebrow">Contato</p>
+      <p>
+        <a href={site.phoneHref}>{site.phoneDisplay}</a><br>
+        <a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a><br>
+        <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+      </p>
+      <span class="contact-note">Fale com a nossa equipe.</span>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 Dourados Odontologia. Todos os direitos reservados.</span>
+    <span>Responsabilidade técnica: [Inserir nome e CRO]</span>
+    <span>Excelência em cada detalhe. Cuidado em cada sorriso.</span>
+  </div>
+
+</footer>

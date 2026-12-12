@@ -1,0 +1,40 @@
+name: FTP credentials check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test FTP combinations
+        env:
+          PASS: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          try_ftp () {
+            local host="$1"; local user="$2"; local proto="$3"; local port="$4"
+            local url
+            if [ "$proto" = "sftp" ]; then
+              url="sftp://$host:$port/"
+            else
+              url="ftp://$host:$port/"
+            fi
+            echo "---- $proto $host:$port user=$user"
+            curl -sS --connect-timeout 20 --max-time 30 -u "$user:$PASS" --list-only "$url" > /tmp/out.txt 2>/tmp/err.txt
+            local code=$?
+            if [ $code -eq 0 ]; then
+              echo "RESULT: OK"
+              head -5 /tmp/out.txt
+            else
+              echo "RESULT: FAIL ($code)"
+              grep -iE "denied|incorrect|refused|fail|error" /tmp/err.txt | head -3
+            fi
+          }
+
+          try_ftp 147.93.37.117 "u936281574.douradosodontologia.com.br" ftp 21
+          try_ftp 147.93.37.117 "u936281574" ftp 21
+          try_ftp ftp.douradosodontologia.com.br "u936281574.douradosodontologia.com.br" ftp 21
+          try_ftp ftp.douradosodontologia.com.br "u936281574" ftp 21
+          try_ftp douradosodontologia.com.br "u936281574" ftp 21
+          try_ftp 147.93.37.117 "u936281574" sftp 65002
+          try_ftp 147.93.37.117 "u936281574.douradosodontologia.com.br" sftp 65002

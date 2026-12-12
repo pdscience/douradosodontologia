@@ -11,26 +11,22 @@ jobs:
         env:
           PASS: ${{ secrets.FTP_PASSWORD }}
         run: |
+          set +e
           try_ftp () {
-            local host="$1"; local user="$2"; local proto="$3"; local port="$4"
-            local url
-            if [ "$proto" = "sftp" ]; then
-              url="sftp://$host:$port/"
-            else
-              url="ftp://$host:$port/"
-            fi
+            host="$1"; user="$2"; proto="$3"; port="$4"
+            if [ "$proto" = "sftp" ]; then url="sftp://$host:$port/"; else url="ftp://$host:$port/"; fi
             echo "---- $proto $host:$port user=$user"
             curl -sS --connect-timeout 20 --max-time 30 -u "$user:$PASS" --list-only "$url" > /tmp/out.txt 2>/tmp/err.txt
-            local code=$?
+            code=$?
             if [ $code -eq 0 ]; then
               echo "RESULT: OK"
               head -5 /tmp/out.txt
             else
-              echo "RESULT: FAIL ($code)"
-              grep -iE "denied|incorrect|refused|fail|error" /tmp/err.txt | head -3
+              echo "RESULT: FAIL (curl exit $code)"
+              sed -n '1,5p' /tmp/err.txt
             fi
+            echo
           }
-
           try_ftp 147.93.37.117 "u936281574.douradosodontologia.com.br" ftp 21
           try_ftp 147.93.37.117 "u936281574" ftp 21
           try_ftp ftp.douradosodontologia.com.br "u936281574.douradosodontologia.com.br" ftp 21
@@ -38,3 +34,4 @@ jobs:
           try_ftp douradosodontologia.com.br "u936281574" ftp 21
           try_ftp 147.93.37.117 "u936281574" sftp 65002
           try_ftp 147.93.37.117 "u936281574.douradosodontologia.com.br" sftp 65002
+          exit 0

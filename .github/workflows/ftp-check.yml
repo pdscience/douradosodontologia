@@ -7,31 +7,24 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Test FTP combinations
+      - name: Test SFTP
         env:
           PASS: ${{ secrets.FTP_PASSWORD }}
         run: |
           set +e
-          try_ftp () {
-            host="$1"; user="$2"; proto="$3"; port="$4"
-            if [ "$proto" = "sftp" ]; then url="sftp://$host:$port/"; else url="ftp://$host:$port/"; fi
-            echo "---- $proto $host:$port user=$user"
-            curl -sS --connect-timeout 20 --max-time 30 -u "$user:$PASS" --list-only "$url" > /tmp/out.txt 2>/tmp/err.txt
+          try_sftp () {
+            host="$1"; user="$2"; port="$3"
+            echo "---- sftp $host:$port user=$user"
+            curl -k -sS --connect-timeout 20 --max-time 40 -u "$user:$PASS" --list-only "sftp://$host:$port/" > /tmp/out.txt 2>/tmp/err.txt
             code=$?
             if [ $code -eq 0 ]; then
-              echo "RESULT: OK"
-              head -5 /tmp/out.txt
+              echo "RESULT: OK"; head -10 /tmp/out.txt
             else
-              echo "RESULT: FAIL (curl exit $code)"
-              sed -n '1,5p' /tmp/err.txt
+              echo "RESULT: FAIL (curl exit $code)"; sed -n '1,5p' /tmp/err.txt
             fi
             echo
           }
-          try_ftp 147.93.37.117 "u936281574.douradosodontologia.com.br" ftp 21
-          try_ftp 147.93.37.117 "u936281574" ftp 21
-          try_ftp ftp.douradosodontologia.com.br "u936281574.douradosodontologia.com.br" ftp 21
-          try_ftp ftp.douradosodontologia.com.br "u936281574" ftp 21
-          try_ftp douradosodontologia.com.br "u936281574" ftp 21
-          try_ftp 147.93.37.117 "u936281574" sftp 65002
-          try_ftp 147.93.37.117 "u936281574.douradosodontologia.com.br" sftp 65002
+          try_sftp 147.93.37.117 "u936281574" 65002
+          try_sftp 147.93.37.117 "u936281574.douradosodontologia.com.br" 65002
+          try_sftp douradosodontologia.com.br "u936281574" 65002
           exit 0

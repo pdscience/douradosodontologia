@@ -19,3 +19,6 @@ npm-debug.log*
 
 # Arquivos de backup (mantidos só localmente)
 assets/_arquivo/
+
+# Pacote manual de upload
+site-upload.zip

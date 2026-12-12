@@ -1356,6 +1356,10 @@ body.is-ready .hero-arch img{transform:scale(1)}
   z-index:0;
   pointer-events:none;
 }
+.pro-photo--hisadora{object-position:center 35%}
+.pro-photo--simone{object-position:center 15%}
+.pro-photo--patricia{object-position:center 30%}
+.pro-photo--simone::before{content:"";position:absolute;inset:0;background-image:url("assets/img/unsplash-clinica.jpg");background-size:cover;background-position:center;filter:blur(24px) brightness(.55);z-index:-1;border-radius:8px}
 .pro-card > *:not(.pro-photo){position:relative;z-index:1}
 .pro-initials{
   font-family:var(--serif);
@@ -1422,6 +1426,11 @@ body.is-ready .hero-arch img{transform:scale(1)}
 .pro-link svg{width:12px;height:12px;transition:transform .45s var(--ease)}
 .pro-link:hover{color:var(--gold-2);border-color:var(--gold-2)}
 .pro-link:hover svg{transform:translateX(3px)}
+
+/* Pro bottom text em preto */
+.pro-bottom,.pro-bottom .pro-spec,.pro-bottom h3,.pro-bottom .pro-top,.pro-bottom .pro-top span:first-child,.pro-bottom .pro-link{color:#000000}
+.pro-bottom .pro-link{border-color:#000000}
+.pro-bottom .pro-link:hover{color:#000000;border-color:#000000}
 
 /* ============================================================
    A CLÍNICA
@@ -2382,7 +2391,6 @@ body.modal-open .mobile-bar,body.menu-open .mobile-bar{transform:translateY(145%
   .pillar-top{margin-bottom:58px}
   .pro-grid{grid-template-columns:repeat(6,1fr)}
   .pro-card{grid-column:span 2}
-  .pro-card:nth-child(4),.pro-card:nth-child(5){grid-column:span 3}
   .gallery-item{width:clamp(220px,27vw,320px)}
 }
 

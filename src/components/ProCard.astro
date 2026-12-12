@@ -7,7 +7,7 @@ const alt = `${professional.name}, cirurgiã-dentista com atuação em ${profess
 ---
 
 <article class="pro-card" data-reveal data-delay={delay}>
-  <img class="pro-photo" src={professional.photo} alt={alt} width={professional.photoW} height={professional.photoH} loading="lazy" decoding="async">
+  <img class={`pro-photo pro-photo--${professional.id}`} src={professional.photo} alt={alt} width={professional.photoW} height={professional.photoH} loading="lazy" decoding="async">
   <div class="pro-bottom">
     <span class="pro-spec">{professional.specialty}</span>
     <div class="pro-name-row">

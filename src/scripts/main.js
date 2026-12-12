@@ -266,7 +266,7 @@ import { specialties } from '../data/specialties.js';
     if (bookingSuccess) bookingSuccess.hidden = true;
     if (specialtySelect) specialtySelect.value = options.specialty || '';
     if (doctorSelect) doctorSelect.value = options.doctor || '';
-    if (successWhatsapp) successWhatsapp.href = 'https://wa.me/556730212189';
+    if (successWhatsapp) successWhatsapp.href = 'https://wa.me/5567998422189';
     bookingModal.classList.remove('is-success');
 
     openModal(bookingModal, trigger);
@@ -370,7 +370,7 @@ import { specialties } from '../data/specialties.js';
       if (periodo) lines.push('Melhor período: ' + periodo);
       if (mensagem) lines.push('Mensagem: ' + mensagem);
 
-      var url = 'https://wa.me/556730212189?text=' + encodeURIComponent(lines.join('\n'));
+      var url = 'https://wa.me/5567998422189?text=' + encodeURIComponent(lines.join('\n'));
       if (successWhatsapp) successWhatsapp.href = url;
 
       try { window.open(url, '_blank', 'noopener'); } catch (error) { /* o link de fallback continua disponível */ }

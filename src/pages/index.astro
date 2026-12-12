@@ -44,7 +44,7 @@ const structuredData = {
   '@id': '#clinica',
   'name': 'Dourados Odontologia',
   'description': 'Odontologia de excelência, personalizada para você. Implantodontia, periodontia, estética dental, ortodontia, endodontia e odontopediatria em Dourados, MS.',
-  'telephone': '+55-67-3021-2189',
+  'telephone': '+55-67-99842-2189',
   'address': {
     '@type': 'PostalAddress',
     'streetAddress': 'Rua João Rosa Góes, 1049',
@@ -53,19 +53,19 @@ const structuredData = {
     'postalCode': '79825-070',
     'addressCountry': 'BR'
   },
-  'openingHoursSpecification': [{
+  'openingHoursSpecification': site.hours.periods.map(period => ({
     '@type': 'OpeningHoursSpecification',
-    'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-    'opens': '08:00',
-    'closes': '18:00'
-  }],
+    'dayOfWeek': site.hours.days,
+    'opens': period.opens,
+    'closes': period.closes
+  })),
   'medicalSpecialty': specialties,
   'url': 'https://www.douradosodontologia.com.br/',
   'image': 'https://www.douradosodontologia.com.br/assets/og-image.jpg',
   'priceRange': '$$',
   'currenciesAccepted': 'BRL',
   'paymentAccepted': 'Pix, Cartão de crédito, Cartão de débito, Dinheiro',
-  'sameAs': ['https://www.instagram.com/'],
+  'sameAs': ['https://www.instagram.com/douradosodont/'],
   'hasOfferCatalog': {
     '@type': 'OfferCatalog',
     'name': 'Especialidades odontológicas',

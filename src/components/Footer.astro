@@ -29,7 +29,7 @@ import { site } from '../data/site.js';
 
     <div class="contact-item" data-reveal data-delay=".06">
       <p class="eyebrow">Atendimento</p>
-      <p>Segunda a sexta<br>{site.hours.opens} às {site.hours.closes}</p>
+      <p>Segunda a sexta<br>{site.hours.periods.map(p => `${p.opens}–${p.closes}`).join(' e ')}</p>
       <span class="contact-note">Horários sujeitos a agendamento.</span>
     </div>
 
@@ -46,7 +46,7 @@ import { site } from '../data/site.js';
 
   <div class="container footer-bottom">
     <span>© 2026 Dourados Odontologia. Todos os direitos reservados.</span>
-    <span>Responsabilidade técnica: [Inserir nome e CRO]</span>
+    <span>Responsabilidade técnica: DR. Maria Rosiane Alves — CRO 6773 - MS</span>
     <span>Excelência em cada detalhe. Cuidado em cada sorriso.</span>
   </div>
 

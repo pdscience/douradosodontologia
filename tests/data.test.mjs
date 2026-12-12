@@ -7,7 +7,7 @@ import { reviews } from '../src/data/reviews.js';
 
 test('single source of truth has the expected content', () => {
   assert.equal(site.url, 'https://www.douradosodontologia.com.br/');
-  assert.equal(site.phone, '556730212189');
+  assert.equal(site.phone, '5567998422189');
   assert.equal(professionals.length, 4);
   assert.deepEqual(professionals.map(p => p.id), ['maria', 'hisadora', 'simone', 'patricia']);
   assert.equal(professionals[3].cro, 'CRO 6770 — MS');

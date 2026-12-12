@@ -41,9 +41,13 @@ jobs:
         run: |
           lftp -u "$FTP_USER","$FTP_PASS" "ftp://$FTP_HOST:21" -e "
             set ftp:ssl-allow no;
-            set net:timeout 30;
-            set net:max-retries 3;
-            set mirror:use-pretransfer true;
-            mirror -R --verbose=1 --parallel=4 dist/ / ;
+            set ftp:passive-mode true;
+            set ftp:sync-mode true;
+            set net:timeout 40;
+            set net:max-retries 5;
+            set net:persist-retries 5;
+            set xfer:clobber on;
+            set mirror:parallel-transfer-count 1;
+            mirror -R -c --verbose=1 dist/ / ;
             bye
           "

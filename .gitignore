@@ -1,0 +1,21 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Builds
+node_modules/
+dist/
+build/
+.astro/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Arquivos de backup (mantidos só localmente)
+assets/_arquivo/

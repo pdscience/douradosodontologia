@@ -1,0 +1,40 @@
+---
+import { site } from '../data/site.js';
+---
+
+<!-- ================= MODAL: PERFIL ================= -->
+<div class="modal" id="profileModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel modal-panel--profile" role="dialog" aria-modal="true" aria-labelledby="profileName">
+    <button class="modal-close" type="button" data-close aria-label="Fechar perfil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="profile-portrait">
+      <img class="profile-photo" id="profilePhoto" alt="" width="1086" height="1448" decoding="async">
+      <span class="profile-initials" id="profileInitials">MR</span>
+      <span class="profile-cro" id="profileCro">CRO 6773 — MS</span>
+    </div>
+    <div class="profile-content">
+      <p class="eyebrow">Profissional</p>
+      <h3 id="profileName">Dra. Maria Rosiane Alves</h3>
+      <p class="profile-specialty" id="profileSpecialty">Implantodontia e Ortodontia</p>
+      <p class="profile-bio" id="profileBio"></p>
+      <div class="profile-sections" id="profileSections"></div>
+      <p class="profile-essence" id="profileEssence"></p>
+      <p class="profile-tagline" id="profileTagline"></p>
+      <div class="profile-actions">
+        <button class="btn" id="profileBook" type="button">
+          Agendar avaliação
+          <span class="btn-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </button>
+        <a class="link" href={site.whatsapp} target="_blank" rel="noopener">
+          Falar no WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+      <p class="profile-note">Perfil completo em breve.</p>
+    </div>
+  </div>
+</div>

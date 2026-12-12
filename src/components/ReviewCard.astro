@@ -1,0 +1,14 @@
+---
+const { review, index = 0 } = Astro.props;
+const delays = ['', '.05', '.1', '.15', '.2', '.25'];
+const delay = delays[index];
+const stars = '★'.repeat(review.stars);
+const starsLabel = `${review.stars} de 5 estrelas`;
+---
+
+<article class="review-card" data-reveal data-delay={delay}>
+  <div class="stars" aria-label={starsLabel}>{stars}</div>
+  {review.text && <blockquote class="review-quote">{review.text}</blockquote>}
+  {review.reply && <p class="review-reply"><strong>Resposta da clínica</strong> {review.reply}</p>}
+  <div class="review-meta"><span class="review-name">{review.name}</span><span class="review-date">{review.date}</span></div>
+</article>

@@ -1,0 +1,51 @@
+name: Build e publica site compilado
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Compilar site
+        run: npm run build
+
+      - name: Copiar build para a raiz do repositório
+        run: |
+          cp .htaccess dist/.htaccess
+          rm -rf _astro
+          cp -r dist/_astro .
+          cp dist/index.html .
+          cp dist/robots.txt dist/sitemap.xml .
+          cp -r dist/assets/. assets/
+
+      - name: Commitar site compilado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A index.html _astro assets robots.txt sitemap.xml .htaccess
+          if git diff --cached --quiet; then
+            echo "Sem alterações no build."
+          else
+            git commit -m "build: atualiza site compilado [skip ci]"
+            git push
+          fi
